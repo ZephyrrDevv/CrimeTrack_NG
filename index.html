@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CrimeTrack NG</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@500;700&family=Inter:wght@400;500&family=DM+Mono&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      :root {
+        --red: #c0392b;
+        --red-light: #fdedec;
+        --red-dark: #922b21;
+        --amber: #d4ac0d;
+        --amber-light: #fef9e7;
+        --amber-dark: #9a7d0a;
+        --green: #1e8449;
+        --green-light: #eafaf1;
+        --green-dark: #145a32;
+        --bg: #f4f4f2;
+        --surface: #ffffff;
+        --border: #e5e4e0;
+        --text-primary: #111110;
+        --text-muted: #888885;
+        --text-soft: #555553;
+        --font-display: "Syne", sans-serif;
+        --font-body: "Inter", sans-serif;
+        --font-mono: "DM Mono", monospace;
+        --radius: 10px;
+        --radius-lg: 14px;
+        --radius-pill: 99px;
+      }
+
+      body {
+        font-family: var(--font-body);
+        background: var(--bg);
+        color: var(--text-primary);
+        min-height: 100vh;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      /* NAVBAR */
+      .navbar {
+        background: var(--text-primary);
+        padding: 1rem 2.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+      }
+
+      .brand-name {
+        font-family: var(--font-display);
+        font-size: 18px;
+        font-weight: 700;
+        color: #ffffff;
+        letter-spacing: -0.01em;
+      }
+
+      .brand-name span {
+        color: var(--red);
+      }
+
+      .brand-sub {
+        font-size: 11px;
+        color: #888885;
+        margin-top: 2px;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+
+      .live-badge {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        font-size: 12px;
+        font-weight: 500;
+        color: #ffffff;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        padding: 5px 14px;
+        border-radius: var(--radius-pill);
+      }
+
+      .live-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #2ecc71;
+        animation: blink 1.6s ease-in-out infinite;
+      }
+
+      @keyframes blink {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.3;
+        }
+      }
+
+      /* MAIN */
+      .main {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 2rem 2rem 4rem;
+      }
+
+      .page-header {
+        margin-bottom: 1.75rem;
+      }
+
+      .page-title {
+        font-family: var(--font-display);
+        font-size: 26px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        margin-bottom: 4px;
+      }
+
+      .page-sub {
+        font-size: 13px;
+        color: var(--text-muted);
+      }
+
+      /* STATS */
+      .stats-row {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 220px));
+        gap: 12px;
+        margin-bottom: 1.75rem;
+      }
+
+      .stat-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-left: 3px solid var(--border);
+        border-radius: var(--radius);
+        padding: 1.1rem 1.25rem;
+        transition: transform 0.15s;
+      }
+
+      .stat-card:hover {
+        transform: translateY(-2px);
+      }
+      .stat-card.s-total {
+        border-left-color: var(--text-primary);
+      }
+      .stat-card.s-danger {
+        border-left-color: var(--red);
+      }
+      .stat-card.s-success {
+        border-left-color: var(--green);
+      }
+      .stat-card.s-warning {
+        border-left-color: var(--amber);
+      }
+
+      .stat-label {
+        font-size: 11px;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        font-weight: 500;
+        margin-bottom: 8px;
+      }
+
+      .stat-value {
+        font-family: var(--font-display);
+        font-size: 30px;
+        font-weight: 700;
+      }
+
+      .stat-card.s-danger .stat-value {
+        color: var(--red-dark);
+      }
+      .stat-card.s-success .stat-value {
+        color: var(--green-dark);
+      }
+      .stat-card.s-warning .stat-value {
+        color: var(--amber-dark);
+      }
+
+      /* CONTROLS */
+      .controls {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 14px 16px;
+        margin-bottom: 1rem;
+      }
+
+      .search-wrap {
+        flex: 1;
+        min-width: 200px;
+      }
+
+      .search-wrap input {
+        width: 100%;
+        padding: 9px 14px;
+        font-size: 13px;
+        font-family: var(--font-mono);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        background: var(--bg);
+        color: var(--text-primary);
+        outline: none;
+        transition: border-color 0.15s;
+      }
+
+      .search-wrap input:focus {
+        border-color: var(--red);
+      }
+      .search-wrap input::placeholder {
+        color: var(--text-muted);
+        font-family: var(--font-body);
+      }
+
+      select {
+        padding: 9px 14px;
+        font-size: 13px;
+        font-family: var(--font-body);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        background: var(--bg);
+        color: var(--text-primary);
+        outline: none;
+        cursor: pointer;
+      }
+
+      select:focus {
+        border-color: var(--red);
+      }
+
+      .reset-btn {
+        padding: 9px 18px;
+        font-size: 13px;
+        font-family: var(--font-body);
+        border: none;
+        border-radius: var(--radius);
+        background: var(--text-primary);
+        color: #ffffff;
+        cursor: pointer;
+        transition: opacity 0.15s;
+        white-space: nowrap;
+      }
+
+      .reset-btn:hover {
+        opacity: 0.8;
+      }
+
+      /* RESULTS BAR */
+      .results-bar {
+        margin-bottom: 1rem;
+      }
+
+      .results-count {
+        font-size: 12px;
+        color: var(--text-muted);
+        font-family: var(--font-mono);
+      }
+
+      /* GRID */
+      .reports-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 14px;
+      }
+
+      /* REPORT CARD */
+      .report-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        padding: 1.1rem 1.25rem;
+        transition:
+          transform 0.15s,
+          box-shadow 0.15s;
+        animation: fadeUp 0.2s ease both;
+      }
+
+      .report-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+      }
+
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(8px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .card-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 12px;
+      }
+
+      .card-id {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        color: var(--text-muted);
+        background: var(--bg);
+        border: 1px solid var(--border);
+        padding: 3px 9px;
+        border-radius: var(--radius);
+      }
+
+      .sev-badge {
+        font-size: 11px;
+        font-weight: 500;
+        padding: 3px 11px;
+        border-radius: var(--radius-pill);
+      }
+
+      .sev-High {
+        background: var(--red-light);
+        color: var(--red-dark);
+      }
+      .sev-Medium {
+        background: var(--amber-light);
+        color: var(--amber-dark);
+      }
+      .sev-Low {
+        background: var(--green-light);
+        color: var(--green-dark);
+      }
+
+      .card-type {
+        font-family: var(--font-display);
+        font-size: 16px;
+        font-weight: 700;
+        margin-bottom: 4px;
+      }
+
+      .card-location {
+        font-size: 12px;
+        color: var(--text-muted);
+        margin-bottom: 14px;
+      }
+
+      .card-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-top: 12px;
+        border-top: 1px solid var(--border);
+      }
+
+      .solved-tag {
+        font-size: 12px;
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .solved-tag.yes {
+        color: var(--green-dark);
+      }
+      .solved-tag.no {
+        color: var(--red-dark);
+      }
+
+      .solved-pip {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        display: inline-block;
+      }
+
+      .yes .solved-pip {
+        background: var(--green);
+      }
+      .no .solved-pip {
+        background: var(--red);
+      }
+
+      .details-btn {
+        font-size: 12px;
+        font-family: var(--font-body);
+        color: var(--text-soft);
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 5px 13px;
+        cursor: pointer;
+        transition: all 0.15s;
+      }
+
+      .details-btn:hover {
+        background: var(--text-primary);
+        color: #ffffff;
+        border-color: var(--text-primary);
+      }
+
+      /* EXPANDED DETAILS */
+      .card-details {
+        display: none;
+        margin-top: 12px;
+        padding-top: 12px;
+        border-top: 1px dashed var(--border);
+      }
+
+      .card-details.open {
+        display: block;
+      }
+
+      .detail-row {
+        display: flex;
+        justify-content: space-between;
+        font-size: 12px;
+        padding: 5px 0;
+        border-bottom: 1px solid var(--bg);
+      }
+
+      .detail-row:last-child {
+        border-bottom: none;
+      }
+      .d-label {
+        color: var(--text-muted);
+      }
+      .d-value {
+        color: var(--text-primary);
+        font-weight: 500;
+      }
+
+      /* EMPTY STATE */
+      .empty-state {
+        display: none;
+        text-align: center;
+        padding: 4rem 2rem;
+        color: var(--text-muted);
+      }
+
+      .empty-icon {
+        font-size: 36px;
+        margin-bottom: 1rem;
+      }
+
+      .empty-state p {
+        font-size: 14px;
+        margin-bottom: 1rem;
+      }
+
+      .empty-state button {
+        font-size: 13px;
+        font-family: var(--font-body);
+        padding: 8px 20px;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        background: var(--surface);
+        color: var(--text-soft);
+        cursor: pointer;
+      }
+
+      /* RESPONSIVE */
+      @media (max-width: 768px) {
+        .navbar {
+          padding: 1rem 1.25rem;
+        }
+        .main {
+          padding: 1.25rem 1rem 3rem;
+        }
+        .stats-row {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (max-width: 480px) {
+        .controls {
+          flex-direction: column;
+        }
+        .search-wrap {
+          min-width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar">
+      <div>
+        <p class="brand-name">CrimeTrack <span>NG</span></p>
+        <p class="brand-sub">Incident Intelligence Dashboard</p>
+      </div>
+      <span class="live-badge">
+        <span class="live-dot"></span>
+        Live
+      </span>
+    </nav>
+
+    <main class="main">
+      <div class="page-header">
+        <h1 class="page-title">Incident Reports</h1>
+        <p class="page-sub">
+          Tracking and filtering active crime reports across Nigeria
+        </p>
+      </div>
+
+      <section class="stats-row">
+        <div class="stat-card s-total">
+          <p class="stat-label">Total Reports</p>
+          <p class="stat-value" id="stat-total">0</p>
+        </div>
+        <div class="stat-card s-danger">
+          <p class="stat-label">Unsolved</p>
+          <p class="stat-value" id="stat-unsolved">0</p>
+        </div>
+        <div class="stat-card s-success">
+          <p class="stat-label">Solved</p>
+          <p class="stat-value" id="stat-solved">0</p>
+        </div>
+        <div class="stat-card s-warning">
+          <p class="stat-label">High Severity</p>
+          <p class="stat-value" id="stat-high">0</p>
+        </div>
+      </section>
+
+      <div class="controls">
+        <div class="search-wrap">
+          <input
+            type="text"
+            id="search-input"
+            placeholder="Search by report ID e.g. CR003"
+          />
+        </div>
+        <select id="severity-filter">
+          <option value="all">All severities</option>
+          <option value="High">High</option>
+          <option value="Medium">Medium</option>
+          <option value="Low">Low</option>
+        </select>
+        <select id="type-filter">
+          <option value="all">All types</option>
+          <option value="Robbery">Robbery</option>
+          <option value="Fraud">Fraud</option>
+          <option value="Assault">Assault</option>
+          <option value="Kidnapping">Kidnapping</option>
+          <option value="Vandalism">Vandalism</option>
+        </select>
+        <button class="reset-btn" id="reset-btn">Reset filters</button>
+      </div>
+
+      <div class="results-bar">
+        <p class="results-count" id="results-count">Showing 0 reports</p>
+      </div>
+
+      <section class="reports-grid" id="reports-container"></section>
+
+      <div class="empty-state" id="empty-state">
+        <div class="empty-icon">&#128269;</div>
+        <p>No reports match your search.</p>
+        <button onclick="document.getElementById('reset-btn').click()">
+          Clear filters
+        </button>
+      </div>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
